@@ -904,7 +904,7 @@ h1, h2, h3, h4, .logo-tag {
 .dev-modal-box p {
     color: var(--text-muted);
     font-size: 0.98rem;
-    margin-bottom: 1.8rem;
+    margin-bottom: 1.8re;
     line-height: 1.6;
 }
 
