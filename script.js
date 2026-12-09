@@ -140,31 +140,57 @@ function initContactForm() {
 
     if (!form || !feedback) return;
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
         e.preventDefault();
 
-        const name = document.getElementById('contactName').value.trim();
-        const email = document.getElementById('contactEmail').value.trim();
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalBtnText = submitBtn.textContent;
+        
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Odesílám...';
+        feedback.textContent = 'Odesílám zprávu do depa...';
+        feedback.style.color = 'inherit';
+
+        const formData = new FormData(form);
+        
+        // Získání celého názvu tématu místo jen hodnoty value (např. "Společná vyjížďka / Trasy")
         const topicSelect = document.getElementById('contactTopic');
-        const topic = topicSelect.options[topicSelect.selectedIndex].text;
-        const message = document.getElementById('contactMessage').value.trim().replace(/\r?\n/g, '\r\n');
+        const topicText = topicSelect.options[topicSelect.selectedIndex].text;
+        const name = document.getElementById('contactName').value.trim();
+        
+        formData.set('topic', topicText);
+        formData.set('subject', `[SKRZ DRN Web] ${topicText} – ${name}`);
 
-        const subject = encodeURIComponent(`[SKRZ DRN Web] ${topic} – ${name}`);
-        const rawBody = [
-            `Jméno: ${name}`,
-            `E-mail: ${email}`,
-            `Téma: ${topic}`,
-            ``,
-            `Zpráva:`,
-            `${message}`
-        ].join('\r\n');
+        const object = Object.fromEntries(formData);
+        const json = JSON.stringify(object);
 
-        const body = encodeURIComponent(rawBody);
+        try {
+            const response = await fetch('https://web3forms.com', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: json
+            });
 
-        feedback.textContent = 'Připravuji e-mailovou zprávu v tvém poštovním klientovi...';
-        feedback.style.color = '#ef4444';
+            const jsonResponse = await response.json();
 
-        window.location.href = `mailto:info@skrzdrn.cz?subject=${subject}&body=${body}`;
+            if (response.status === 200) {
+                feedback.textContent = 'Díky! Zpráva úspěšně dorazila do depa.';
+                feedback.style.color = '#22c55e'; // Zelená barva
+                form.reset();
+            } else {
+                feedback.textContent = jsonResponse.message || 'Něco se pokazilo, zkus to prosím znovu.';
+                feedback.style.color = '#ef4444'; // Červená barva
+            }
+        } catch (error) {
+            feedback.textContent = 'Chyba připojení. Zkontroluj internet a zkus to znovu.';
+            feedback.style.color = '#ef4444';
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalBtnText;
+        }
     });
 }
 

@@ -594,49 +594,51 @@
                 </div>
 
                 <!-- Kontaktní formulář -->
-                <div class="card">
-                    <span class="card-label">RYCHLÁ ZPRÁVA DO DEPA</span>
-                    <h3>Napiš nám</h3>
-                        <form id="contactForm" class="contact-form" action="https://web3forms.com" method="POST">
-                         <!-- Tvůj klíč z Web3Forms -->
-                         <input type="hidden" name="access_key" value="5d47402f-f16a-458a-9949-e58ed7045bb5">
+                 <!-- Kontaktní formulář -->
+<div class="card">
+    <span class="card-label">RYCHLÁ ZPRÁVA DO DEPA</span>
+    <h3>Napiš nám</h3>
     
-                         <!-- Volitelné: Předmět e-mailu, který ti přijde -->
-                         <input type="hidden" name="subject" value="Nová zpráva z webu - Depo">
-    
-                         <!-- Ochrana proti spamu (honeypot) -->
-                          <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+    <form id="contactForm" class="contact-form" action="https://web3forms.com" method="POST">
+        <!-- Tvůj klíč z Web3Forms -->
+        <input type="hidden" name="access_key" value="5d47402f-f16a-458a-9949-e58ed7045bb5">
 
-                    <form id="contactForm" class="contact-form">
-                        <div class="form-group">
-                            <label for="contactName">Jméno nebo přezdívka *</label>
-                            <input type="text" id="contactName" name="name" placeholder="Např. Pepa z garáže" required>
-                        </div>
+        <!-- Předmět e-mailu, který ti přijde -->
+        <input type="hidden" name="subject" value="Nová zpráva z webu - Depo">
 
-                        <div class="form-group">
-                            <label for="contactEmail">Tvůj e-mail *</label>
-                            <input type="email" id="contactEmail" name="email" placeholder="pepa@email.cz" required>
-                        </div>
+        <!-- Ochrana proti spamu (honeypot) -->
+        <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
 
-                        <div class="form-group">
-                            <label for="contactTopic">Téma zprávy</label>
-                            <select id="contactTopic" name="topic">
-                                <option value="vyjizdka">Společná vyjížďka / Trasy</option>
-                                <option value="zavody">Závody &amp; Depo</option>
-                                <option value="sponzoring">Sponzoring &amp; Partnerství</option>
-                                <option value="jine">Jiné</option>
-                            </select>
-                        </div>
+        <div class="form-group">
+            <label for="contactName">Jméno nebo přezdívka *</label>
+            <input type="text" id="contactName" name="name" placeholder="Např. Pepa z garáže" required>
+        </div>
 
-                        <div class="form-group">
-                            <label for="contactMessage">Zpráva *</label>
-                            <textarea id="contactMessage" name="message" rows="4" placeholder="Napiš, co máš na srdci..." required></textarea>
-                        </div>
+        <div class="form-group">
+            <label for="contactEmail">Tvůj e-mail *</label>
+            <input type="email" id="contactEmail" name="email" placeholder="pepa@email.cz" required>
+        </div>
 
-                        <button type="submit" class="btn btn-primary">Odeslat zprávu →</button>
-                        <p id="formFeedback" class="form-feedback" aria-live="polite"></p>
-                    </form>
-                </div>
+        <div class="form-group">
+            <label for="contactTopic">Téma zprávy</label>
+            <select id="contactTopic" name="topic">
+                <option value="vyjizdka">Společná vyjížďka / Trasy</option>
+                <option value="zavody">Závody &amp; Depo</option>
+                <option value="sponzoring">Sponzoring &amp; Partnerství</option>
+                <option value="jine">Jiné</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="contactMessage">Zpráva *</label>
+            <textarea id="contactMessage" name="message" rows="4" placeholder="Napiš, co máš na srdci..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Odeslat zprávu →</button>
+        <p id="formFeedback" class="form-feedback" aria-live="polite"></p>
+    </form>
+</div>
+
             </div>
         </div>
     </section>
