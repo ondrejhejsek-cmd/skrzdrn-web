@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PF 2027 | skrzdrn</title>
+    <!-- Načtení Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Načtení Google Fonts: Playfair Display (patkové pro nadpis) a Plus Jakarta Sans (bezpatkové pro text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            950: '#071510',
+                            900: '#0c231b',
+                            800: '#133529',
+                            700: '#1b4a39',
+                        },
+                        gold: {
+                            200: '#f7e5b7',
+                            300: '#eed18a',
+                            400: '#e2b758',
+                            500: '#cf9e3b',
+                            600: '#b38228',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'shimmer': 'shimmer 3s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '200% center' },
+                            '100%': { backgroundPosition: '-200% center' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Vlastní jemné styly pro skleněný efekt a zlatý gradient */
+        body {
+            background: radial-gradient(circle at top center, #163d30 0%, #0b2019 45%, #050f0c 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .gold-text {
+            background: linear-gradient(110deg, #b88a32 0%, #f5e0a3 25%, #d9ab4e 50%, #fdf0c7 75%, #b88a32 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 6s linear infinite;
+        }
+        .glass-card {
+            background: linear-gradient(145deg, rgba(19, 53, 41, 0.72) 0%, rgba(7, 21, 16, 0.85) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(226, 183, 88, 0.25);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 0 40px rgba(226, 183, 88, 0.08);
+        }
+        canvas#bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body class="font-sans text-emerald-50 antialiased selection:bg-gold-500/30 selection:text-gold-200 flex items-center justify-center p-4 sm:p-8 relative">
+
+    <!-- Canvas pro animovaný sníh, zlaté jiskry a interaktivní ohňostroj -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Dekorativní světelné záře v pozadí -->
+    <div class="fixed top-[-10%] left-[-10%] w-96 h-96 bg-emerald-500/10 rounded-full blur-[100px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-96 h-96 bg-gold-500/10 rounded-full blur-[100px] pointer-events-none z-0"></div>
+
+    <!-- Hlavní kontejner novoročenky -->
+    <main class="relative z-10 w-full max-w-2xl mx-auto">
+        <article class="glass-card rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden">
+            
+            <!-- Jemný zlatý vnitřní rámeček -->
+            <div class="absolute inset-3 sm:inset-4 rounded-2xl border border-gold-400/15 pointer-events-none"></div>
+
+            <!-- Přírodní SVG ornament nahoře -->
+            <div class="flex justify-center mb-5 animate-float">
+                <svg class="w-12 h-12 text-gold-300/90 drop-shadow-[0_0_12px_rgba(226,183,88,0.4)]" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M32 6C32 6 35 20 46 24C35 28 32 42 32 42C32 42 29 28 18 24C29 20 32 6 32 6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="rgba(226, 183, 88, 0.15)"/>
+                    <path d="M32 42V58" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M24 50C28 48 30 46 32 44C34 46 36 48 40 50" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    <circle cx="32" cy="24" r="2.5" fill="currentColor"/>
+                </svg>
+            </div>
+
+            <!-- Podtitul / Značka -->
+            <p class="uppercase tracking-[0.28em] text-xs sm:text-sm text-gold-300/90 font-medium mb-3">
+                skrzdrn &bull; s vděčností a radostí
+            </p>
+
+            <!-- Hlavní nadpis PF 2027 -->
+            <h1 class="font-serif text-6xl sm:text-7xl md:text-8xl font-bold tracking-tight gold-text mb-4 leading-none">
+                PF 2027
+            </h1>
+
+            <!-- Dekorativní oddělovač -->
+            <div class="flex items-center justify-center gap-4 my-6">
+                <span class="h-px w-12 sm:w-20 bg-gradient-to-r from-transparent to-gold-400/60"></span>
+                <svg class="w-4 h-4 text-gold-400" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+                </svg>
+                <span class="h-px w-12 sm:w-20 bg-gradient-to-l from-transparent to-gold-400/60"></span>
+            </div>
+
+            <!-- Text přání / Popisek pro web i sociální sítě -->
+            <div id="wish-content" class="space-y-4 text-emerald-50/90 text-base sm:text-lg leading-relaxed max-w-xl mx-auto font-light">
+                <p class="font-serif italic text-xl sm:text-2xl text-gold-200/95">
+                    „Ať nový rok 2027 vyraší do zdraví, klidu a opravdové radosti.“
+                </p>
+                <p>
+                    Děkujeme vám, že jste v roce 2026 byli součástí naší cesty <strong class="font-semibold text-gold-200">skrzdrn</strong>. Děkujeme za vaši přízeň, důvěru, milá slova i každý společný okamžik.
+                </p>
+                <p>
+                    Do nového roku 2027 vám přejeme pevné kořeny, dostatek světla do každého dne, odvahu jít vlastní cestou a spoustu chvil strávených s těmi, na kterých vám záleží.
+                </p>
+            </div>
+
+            <!-- Podpis -->
+            <p class="mt-7 font-serif italic text-lg text-gold-300">
+                Všechno nejlepší do nového roku přeje tým skrzdrn
+            </p>
+
+            <!-- Akční tlačítka -->
+            <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <!-- Tlačítko pro odpálení zlatého ohňostroje -->
+                <button id="firework-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 text-forest-950 font-semibold text-sm sm:text-base shadow-[0_10px_25px_-5px_rgba(207,158,59,0.45)] hover:shadow-[0_15px_30px_-5px_rgba(226,183,88,0.65)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-200 cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                    </svg>
+                    Odpálit ohňostroj
+                </button>
+
+                <!-- Tlačítko pro zkopírování textu přání -->
+                <button id="copy-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-forest-800/80 hover:bg-forest-700/90 text-gold-200 border border-gold-400/35 hover:border-gold-400/70 font-medium text-sm sm:text-base transition-all duration-200 cursor-pointer active:scale-[0.98]">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                    </svg>
+                    Kopírovat text přání
+                </button>
+            </div>
+
+            <!-- Informační štítek pro zkopírování (nahrazuje alert) -->
+            <div id="toast" class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-950/90 border border-gold-400/40 text-gold-200 text-xs sm:text-sm opacity-0 pointer-events-none transition-all duration-300 transform translate-y-2">
+                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+                <span id="toast-message">Text přání byl zkopírován do schránky!</span>
+            </div>
+
+        </article>
+        
+        <!-- Nenápadná patička -->
+        <footer class="text-center mt-6 text-emerald-100/40 text-xs tracking-wide">
+            &copy; 2026–2027 skrzdrn &bull; Klikněte kamkoli na pozadí pro další jiskry
+        </footer>
+    </main>
+
+    <!-- Skript pro animaci pozadí, zlatý ohňostroj a kopírování textu -->
+    <script>
+        (function () {
+            const canvas = document.getElementById('bg-canvas');
+            const ctx = canvas.getContext('2d');
+            let width = 0;
+            let height = 0;
+
+            // Pole pro padající jiskry/sníh a částice ohňostroje
+            const flakes = [];
+            const sparks = [];
+
+            // Paleta slavnostních zlatých a smaragdových barev pro ohňostroj
+            const sparkColors = [
+                '#fdf0c7', '#eed18a', '#e2b758', '#cf9e3b', '#a7f3d0', '#ffffff'
+            ];
+
+            // Nastavení velikosti canvasu podle okna
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            // Třída pro jemně padající sníh / zlaté částice
+            class Flake {
+                constructor(initial = false) {
+                    this.reset(initial);
+                }
+                reset(initial = false) {
+                    this.x = Math.random() * width;
+                    this.y = initial ? Math.random() * height : -10;
+                    this.radius = Math.random() * 2.2 + 0.8;
+                    this.speedY = Math.random() * 0.65 + 0.25;
+                    this.speedX = (Math.random() - 0.5) * 0.35;
+                    this.isGold = Math.random() < 0.35;
+                    this.alpha = Math.random() * 0.55 + 0.2;
+                    this.wobble = Math.random() * Math.PI * 2;
+                    this.wobbleSpeed = Math.random() * 0.02 + 0.01;
+                }
+                update() {
+                    this.wobble += this.wobbleSpeed;
+                    this.x += this.speedX + Math.sin(this.wobble) * 0.25;
+                    this.y += this.speedY;
+                    if (this.y > height + 10 || this.x < -10 || this.x > width + 10) {
+                        this.reset(false);
+                    }
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = this.isGold
+                        ? `rgba(238, 209, 138, ${this.alpha})`
+                        : `rgba(236, 253, 245, ${this.alpha * 0.7})`;
+                    ctx.fill();
+                }
+            }
+
+            // Třída pro částice ohňostroje
+            class Spark {
+                constructor(x, y, color) {
+                    this.x = x;
+                    this.y = y;
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 5.2 + 1.2;
+                    this.vx = Math.cos(angle) * speed;
+                    this.vy = Math.sin(angle) * speed;
+                    this.gravity = 0.065;
+                    this.friction = 0.965;
+                    this.alpha = 1;
+                    this.decay = Math.random() * 0.015 + 0.012;
+                    this.radius = Math.random() * 2.5 + 1.2;
+                    this.color = color;
+                }
+                update() {
+                    this.vx *= this.friction;
+                    this.vy *= this.friction;
+                    this.vy += this.gravity;
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    this.alpha -= this.decay;
+                }
+                draw() {
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, this.alpha);
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = this.color;
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            // Vytvoření počátečních vloček
+            const flakeCount = Math.min(90, Math.floor((window.innerWidth * window.innerHeight) / 14000));
+            for (let i = 0; i < Math.max(45, flakeCount); i++) {
+                flakes.push(new Flake(true));
+            }
+
+            // Funkce pro vytvoření výbuchu ohňostroje
+            function createBurst(x, y, count = 48) {
+                for (let i = 0; i < count; i++) {
+                    const color = sparkColors[Math.floor(Math.random() * sparkColors.length)];
+                    sparks.push(new Spark(x, y, color));
+                }
+            }
+
+            // Série slavnostních ohňostrojů
+            function launchCelebration() {
+                createBurst(width * 0.5, height * 0.35, 60);
+                setTimeout(() => createBurst(width * 0.25, height * 0.4, 45), 250);
+                setTimeout(() => createBurst(width * 0.75, height * 0.32, 45), 480);
+                setTimeout(() => createBurst(width * 0.5, height * 0.24, 55), 750);
+            }
+
+            // Hlavní animační smyčka
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+
+                for (let i = 0; i < flakes.length; i++) {
+                    flakes[i].update();
+                    flakes[i].draw();
+                }
+
+                for (let i = sparks.length - 1; i >= 0; i--) {
+                    sparks[i].update();
+                    sparks[i].draw();
+                    if (sparks[i].alpha <= 0) {
+                        sparks.splice(i, 1);
+                    }
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            // Zobrazení toast zprávy
+            let toastTimer = null;
+            function showToast(msg) {
+                const toast = document.getElementById('toast');
+                const toastMsg = document.getElementById('toast-message');
+                toastMsg.textContent = msg;
+                toast.classList.remove('opacity-0', 'translate-y-2');
+                toast.classList.add('opacity-100', 'translate-y-0');
+
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.add('opacity-0', 'translate-y-2');
+                    toast.classList.remove('opacity-100', 'translate-y-0');
+                }, 3200);
+            }
+
+            // Událost pro tlačítko „Odpálit ohňostroj“
+            document.getElementById('firework-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                launchCelebration();
+            });
+
+            // Událost pro tlačítko „Kopírovat text přání“ (kompatibilní s iframe)
+            document.getElementById('copy-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                const textToCopy = [
+                    'PF 2027 | skrzdrn',
+                    '',
+                    '„Ať nový rok 2027 vyraší do zdraví, klidu a opravdové radosti.“',
+                    '',
+                    'Děkujeme vám, že jste v roce 2026 byli součástí naší cesty skrzdrn. Děkujeme za vaši přízeň, důvěru, milá slova i každý společný okamžik.',
+                    '',
+                    'Do nového roku 2027 vám přejeme pevné kořeny, dostatek světla do každého dne, odvahu jít vlastní cestou a spoustu chvil strávených s těmi, na kterých vám záleží.',
+                    '',
+                    'Všechno nejlepší do nového roku přeje tým skrzdrn ✨'
+                ].join('\n');
+
+                const textarea = document.createElement('textarea');
+                textarea.value = textToCopy;
+                textarea.setAttribute('readonly', '');
+                textarea.style.position = 'fixed';
+                textarea.style.left = '-9999px';
+                document.body.appendChild(textarea);
+                textarea.select();
+
+                try {
+                    const success = document.execCommand('copy');
+                    if (success) {
+                        showToast('Text přání byl zkopírován do schránky!');
+                    } else {
+                        showToast('Nepodařilo se zkopírovat text.');
+                    }
+                } catch (err) {
+                    showToast('Kopírování v tomto prohlížeči není podporováno.');
+                } finally {
+                    document.body.removeChild(textarea);
+                }
+            });
+
+            // Kliknutí kamkoli na pozadí spustí malý ohňostroj
+            document.body.addEventListener('click', (e) => {
+                createBurst(e.clientX, e.clientY, 28);
+            });
+
+            // Spuštění animace po načtení okna
+            window.onload = function () {
+                animate();
+                // Uvítací jemný efekt po otevření stránky
+                setTimeout(() => createBurst(width * 0.5, height * 0.25, 36), 600);
+            };
+        })();
+    </script>
+</body>
+</html>
